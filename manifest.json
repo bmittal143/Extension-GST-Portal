@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "GST Return Downloader",
+  "description": "Quick download GST Return data (GSTR1, 2A, 2B, 3B) in JSON, PDF, Excel formats",
+  "version": "1.0.1",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    },
+    "default_title": "GST Return Downloader"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "downloads",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://gst.gov.in/*",
+    "https://*.gst.gov.in/*",
+    "https://services.gst.gov.in/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gst.gov.in/*",
+        "https://*.gst.gov.in/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}
